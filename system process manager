@@ -1,0 +1,120 @@
+#!/bin/bash 
+
+#=================================================================================================
+#making the menu and return function area
+
+show_menu() {
+        clear
+        cat <<EOF
+
+
+
+
+[=============================================]
+[|-------------------------------------------|]
+[| SYSTEM PROCESS MANAGER:                   |]
+[|                                           |]
+[|                       [STATUS:ONLINE]     |]
+[|                                           |]
+[| COMMANDS:                                 |]
+[|                                           |]
+[| "ram" - Display current ram usage         |]
+[| "cpu" - Check CPU usage                   |]
+[| "disk" - Display current disk usage       |]
+[| "kernel" - Display current kernel version |]
+[| "exit" - Exit the menu                    |]
+[|                                           |]
+[| [NOTE: THIS IS STILL IN BETA]             |]
+[|                                           |]
+[|-------------------------------------------|]
+[=============================================]
+
+
+
+
+
+EOF
+
+read -p "[>] " selection
+}
+
+show_menu
+
+
+return_to_menu() {
+                read -p "[>] Return to menu? (y/n) " menu_return_selection
+                case $menu_return_selection in
+                        Y|y)
+                                echo "[+] Returning to menu..." | pv -qL 20
+                                wait
+                                sleep 1
+                                show_menu
+                                ;;
+                        N|n)
+                                clear
+                                ;;
+                        *) 
+                                echo "[-] Invalid option | Returning to menu..." | pv -qL 20
+                                wait 
+                                sleep 1
+                                show_menu
+                                ;;
+                esac
+                
+}
+#=================================================================================================
+
+
+
+
+case $selection in 
+        ram)
+                echo "[+] Checking RAM usage | Please standby for results... "
+                sleep 1.5 
+                echo " "
+                echo " "
+                free -h 
+                echo " "
+                echo "[^] Above is displayed the current RAM usage"
+                return_to_menu
+                ;;
+        cpu)
+                echo "[+] Checking CPU usage | Please standby for results..."
+                sleep 1.5
+                echo " " 
+                echo " " 
+                top -bn1 | grep "Cpu(s)"
+                echo "[^] Above is displayed current CPU usage"
+                return_to_menu
+                ;;
+        disk)
+                echo "[+] Checking Disk usage | Please standby for results... "
+                sleep 1.5 
+                echo " "
+                echo " "
+                df -h /
+                echo "[^] Above is displayed the current Disk usage"
+                return_to_menu
+                ;;
+        kernel)
+                echo "[+] Checking current kernel version | Please standby for results... "
+                sleep 1.5 
+                echo " "
+                echo " "
+                uname -r
+                echo "[^] Above is displayed the current kernel version"
+                return_to_menu
+                ;;
+
+        exit)
+                echo "[-] Exiting menu | please standby..." | pv -qL 20
+                wait 
+                sleep 1
+                clear
+                ;;
+        *)
+                echo "[-] Invalid option | Returning to menu..."
+                sleep 1
+                show_menu
+                ;;
+esac 
